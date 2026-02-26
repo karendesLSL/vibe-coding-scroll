@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LSL Arrival Screen</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #10998C;
+            --brand-light: #89E5DA;
+            --brand-mid: #00B5A8;
+            --dark: #062f2d;
+            --muted: #4a6f6a;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: "Montserrat", system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 60px;
+            gap: 30px;
+        }
+
+        /* ---------- HEADER SECTION ---------- */
+        header {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--brand-light), var(--brand));
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Lato", sans-serif;
+            font-weight: 900;
+            font-size: 32px;
+            color: white;
+        }
+
+        .titles h1 {
+            font-family: "Lato", sans-serif;
+            font-size: 42px;
+            margin: 0;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .titles .lead {
+            font-size: 18px;
+            opacity: .9;
+            margin-top: 4px;
+        }
+
+        /* ---------- SCROLLING SECTION ---------- */
+        .strip {
+            width: 100vw; /* Stretch to edges since gradients are removed */
+            height: 280px; 
+            overflow: hidden;
+            flex-shrink: 0;
+            /* Removed mask-image/gradients as requested */
+        }
+
+        .track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            padding: 10px 60px; /* Aligns first card with header */
+            animation: scroll 40s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .card {
+            width: 400px; /* Larger cards to fill space */
+            padding: 30px;
+            border-radius: 24px;
+            background: var(--white);
+            color: var(--dark);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card h3 {
+            font-family: "Lato", sans-serif;
+            font-size: 22px;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+        }
+
+        .card .meta {
+            font-size: 12px;
+            color: var(--brand);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card .summary {
+            font-size: 16px;
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+        /* ---------- ICEBREAKER PANEL ---------- */
+        .question-panel {
+            width: 100%;
+            max-width: 1400px;
+            background: var(--white);
+            border-radius: 32px;
+            padding: 60px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.2);
+            color: var(--dark);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .question-panel h2 {
+            font-family: "Lato", sans-serif;
+            font-size: 16px;
+            margin: 0 0 24px 0;
+            color: var(--brand);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        .question .primary {
+            display: block;
+            font-family: "Lato", sans-serif;
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .question .secondary {
+            display: block;
+            font-size: 30px;
+            font-weight: 600;
+            color: var(--muted);
+            line-height: 1.4;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive handling for vertical space */
+        @media (max-height: 850px) {
+            body { padding: 20px 40px; gap: 20px; }
+            .strip { height: 220px; }
+            .card { width: 340px; padding: 20px; }
+            .question .primary { font-size: 38px; margin-bottom: 20px; }
+            .question .secondary { font-size: 24px; padding-top: 15px; }
+            .question-panel { padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">LSL</div>
+    <div class="titles">
+        <h1>Learning Science Lab</h1>
+        <div class="lead">Workshops • bootcamps • resources</div>
+    </div>
+</header>
+
+<section class="question-panel">
+    <h2>Arrival question — chat with a neighbor</h2>
+    <div class="question">
+        <span class="primary">What was your most memorable LSL workshop?</span>
+        <span class="secondary">New to the lab? What is one thing you hope to gain from today's session?</span>
+    </div>
+</section>
+
+<div class="strip">
+    <div id="track" class="track"></div>
+</div>
+
+<script>
+    const workshops = [
+        { title: "Building rubrics with generative AI", term: "Spring 2024", summary: "Write learning outcomes and generate structured rubrics with AI support." },
+        { title: "Improving your slide decks", term: "Fall 2023", summary: "Apply visual hierarchy and clarity principles to strengthen classroom slides." },
+        { title: "Live in-class polling", term: "Spring 2024", summary: "Three effective approaches to real-time polling and participation." },
+        { title: "Make your podium work for you", term: "Fall 2023", summary: "Present more fluidly while managing technology and engagement." }
+    ];
+
+    const track = document.getElementById("track");
+
+    function makeCard(w) {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `
+            <div class="meta">${w.term}</div>
+            <h3>${w.title}</h3>
+            <div class="summary">${w.summary}</div>
+        `;
+        return el;
+    }
+
+    // Creating a long enough track for smooth infinite looping
+    [...workshops, ...workshops, ...workshops, ...workshops].forEach(w => track.appendChild(makeCard(w)));
+</script>
+
+</body>
+</html>
